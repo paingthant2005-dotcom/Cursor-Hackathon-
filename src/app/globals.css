@@ -1,26 +1,203 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3f0e8;
+  --foreground: #12261c;
+  --card: #ffffff;
+  --muted: #66756c;
+  --accent: #1a6b4a;
+  --accent-hover: #15553c;
+  --accent-soft: #e6f3ec;
+  --line: #e3ddd2;
+  --star: #b8862c;
+  --shadow: 0 8px 24px rgba(18, 38, 28, 0.06);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+  --color-star: var(--star);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input[type="search"],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--foreground);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+@layer components {
+  .surface-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 550;
+    transition: background 160ms ease, transform 160ms ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    padding: 0.65rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 550;
+    transition: border-color 160ms ease, color 160ms ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-surface {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse 70% 55% at 8% 18%, rgba(26, 107, 74, 0.12), transparent 58%),
+      radial-gradient(ellipse 50% 40% at 96% 8%, rgba(184, 134, 44, 0.08), transparent 52%),
+      radial-gradient(ellipse 65% 50% at 78% 100%, rgba(26, 107, 74, 0.07), transparent 58%),
+      linear-gradient(180deg, #f8f5ee 0%, #eef4f0 48%, var(--background) 100%);
+  }
+
+  .hero-surface::before,
+  .hero-surface::after {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-surface::before {
+    right: -8rem;
+    top: -10rem;
+    width: 28rem;
+    height: 28rem;
+    border: 1px solid rgba(26, 107, 74, 0.12);
+    box-shadow:
+      0 0 0 2.75rem rgba(26, 107, 74, 0.045),
+      0 0 0 5.5rem rgba(26, 107, 74, 0.03);
+  }
+
+  .hero-surface::after {
+    left: -11rem;
+    bottom: -14rem;
+    width: 26rem;
+    height: 26rem;
+    border: 1px solid rgba(184, 134, 44, 0.1);
+    box-shadow: 0 0 0 3rem rgba(184, 134, 44, 0.035);
+  }
+
+  .hero-surface > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .loop-coin {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    filter: drop-shadow(0 1px 1px rgba(143, 106, 29, 0.28));
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 550;
+    color: var(--foreground);
+  }
+
+  .field-hint {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .field-input {
+    margin-top: 0.4rem;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: var(--card);
+    color: var(--foreground);
+    padding: 0.7rem 0.9rem;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .field-input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
 }
